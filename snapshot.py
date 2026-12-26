@@ -23,16 +23,16 @@ with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp)
     assets = [out / 'Character-Sources.zip']
     with zipfile.ZipFile(assets[0], 'w') as archive:
-        for slug in ['bloodrain', 'bunny-pixel', 'bunny-v2', 'rei-pixel']:
+        for slug in ['bloodrain', 'gojo-chibi', 'rei-pixel']:
             folder = root / 'Characters' / slug
             skin = json.loads((folder / 'pack.json').read_text())['skins'][0]
             count = 31 + len(skin['footwork'])
-            if count not in (159, 175, 199) or skin.get('scale', 1) != 1:
+            if count not in (159, 175, 199, 207) or skin.get('scale', 1) != 1:
                 raise ValueError(slug)
             kit.check(folder, out, slug, skin['name'], count)
             kit.export(folder, out, skin['name'], count)
             assets.append(out / (slug + '.bbpack'))
-            for name in ['pack.json','SOURCE.md', *kit.DASH_FILES[:count]]:
+            for name in ['pack.json','SOURCE.md', *kit.METAL_FILES[:count]]:
                 file = folder / name
                 if file.is_symlink() or not file.resolve().is_relative_to((root / 'Characters').resolve()):
                     raise ValueError(file)
@@ -40,4 +40,4 @@ with tempfile.TemporaryDirectory() as tmp:
     sums = out / 'SHA256SUMS.txt'
     sums.write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in assets))
     print(gh('release','create',sys.argv[1],'-R',repo,'--title','Character snapshot '+sys.argv[1],
-             '--notes','Use the individual .bbpack downloads with BeatBuddy 0.11.0 or later. Character-Sources.zip is the editable backup. Private testing only.',*assets,sums))
+             '--notes','Use the individual .bbpack downloads with a compatible BeatBuddy build. 207-frame packs need Metal support. Character-Sources.zip is the editable backup. Private testing only.',*assets,sums))

@@ -6,12 +6,11 @@ Use [BeatBuddy 0.11.0 or newer](https://github.com/balovich-matje/beat-buddy/rel
 
 | Download | Character | Frames |
 | --- | --- | --- |
-| bunny-v2.bbpack | Bunny | 159 |
-| bunny-pixel.bbpack | Bunny (Pixel) | 159 |
 | bloodrain.bbpack | Evie (Chibi) | 199 |
+| gojo-chibi.bbpack | Gojo (Chibi) | 199 |
 | rei-pixel.bbpack | Rei (Pixel) | 199 |
 
-The 159-frame packs support nine dances. The 199-frame packs add the extended Jumpstyle turns and Dash Wave. Private testing only. Keep files private.
+The table describes roster-002. The newer 207-frame format requires a build with Metal support. The 199-frame packs add the extended Jumpstyle turns and Dash Wave. Private testing only. Keep files private.
 
 ## Backup and restore
 
