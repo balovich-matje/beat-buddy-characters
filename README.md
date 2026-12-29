@@ -1,19 +1,21 @@
-# BeatBuddy character library
+# BeatBuddy characters
 
-[Download character packs from the latest private release](https://github.com/balovich-matje/beat-buddy-characters/releases/latest). Sign in with an invited GitHub account. The source ZIP from the Code button contains the backup utility only.
+Install [BeatBuddy 0.14.0 or newer](https://github.com/balovich-matje/beat-buddy/releases/latest). Download a character below and select the file on first launch or choose **Characters → Import**. You can import both.
 
-Use [BeatBuddy 0.11.0 or newer](https://github.com/balovich-matje/beat-buddy/releases/latest). Download one or more .bbpack files. Choose one at first launch or open Characters → Import. Duplicate names are rejected. Use a clean test profile if you already have the same name installed.
+| Character | Movement frames | Notebook frames |
+| --- | ---: | ---: |
+| [Evie (Chibi)](https://github.com/balovich-matje/beat-buddy-characters/releases/download/roster-003/bloodrain.bbpack) | 299 | 6 |
+| [Rei (Pixel)](https://github.com/balovich-matje/beat-buddy-characters/releases/download/roster-003/rei-pixel.bbpack) | 299 | 6 |
 
-| Download | Character | Frames |
-| --- | --- | --- |
-| bloodrain.bbpack | Evie (Chibi) | 199 |
-| gojo-chibi.bbpack | Gojo (Chibi) | 199 |
-| rei-pixel.bbpack | Rei (Pixel) | 199 |
+Both packs support all 12 dance styles. [Release downloads and SHA-256 checksums](https://github.com/balovich-matje/beat-buddy-characters/releases/tag/roster-003) are available separately from the repository source ZIP.
 
-The table describes roster-002. The newer 207-frame format requires a build with Metal support. The 199-frame packs add the extended Jumpstyle turns and Dash Wave. Private testing only. Keep files private.
+## Replacing an older import
 
-## Backup and restore
+BeatBuddy 0.14.0 rejects duplicate character names. Updating the app keeps installed characters.
 
-Run `python3 snapshot.py NEW_TAG` from this checkout with the BeatBuddy project next to it. Requires gh, Python and the app's character toolkit dependencies. Each tag creates a separate private release. Source sprites, manifests and provenance notes are in Character-Sources.zip. Keep earlier releases for rollback.
+1. Back up your characters with **Export selected**. Quit BeatBuddy.
+2. Open the installed packs folder. On Windows paste `%APPDATA%\BeatBuddy\InstalledPacks` into File Explorer. On Linux the default is `~/.local/share/BeatBuddy/InstalledPacks`.
+3. Imported files have random names. Move the old .bbpack files to a backup folder outside InstalledPacks. Keep the backup until you verify the new imports.
+4. Start BeatBuddy, select a new pack and import the others you want to keep, including any unrelated characters from the backup.
 
-To restore, download the archive and SHA256SUMS.txt. Verify the checksum, extract into a fresh folder and copy the desired Characters subfolders into the app checkout. Back up existing work before replacing it. A clone alone does not include release attachments.
+These are unofficial fan-made packs. The characters belong to their respective rights holders. The legacy snapshot.py utility is for private backups only.
